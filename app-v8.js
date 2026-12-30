@@ -42,7 +42,7 @@ const pubs=[
  [
   2026,
   "conference",
-  "Temporally Grounded Knowledge Base for RAG-Based Medical Video Question Answering in Tunisian Arabic",
+  "Temporally Grounded RAG Framework for Medical Video Question Answering in Tunisian Arabic",
   "Manel Chakroun, Amal Mezghani, Rahma Boujelben & Mariem Ellouze",
   "ICALP 2026, Errachidia",
   "",
@@ -339,6 +339,15 @@ $("#en").addEventListener("click",()=>setLang("en"));$("#fr").addEventListener("
 document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;expanded=true;document.querySelectorAll(".filter").forEach(x=>{x.classList.toggle("active",x===btn);x.setAttribute("aria-pressed",x===btn)});updatePubs()}));
 $("#search")?.addEventListener("input",()=>updatePubs());$("#more")?.addEventListener("click",()=>{expanded=!expanded;updatePubs()});
 $("#menu").addEventListener("click",()=>{const isOpen=$("#nav").classList.toggle("open");$("#menu").setAttribute("aria-expanded",isOpen)});
+// Keep the shared navigation consistent, including the resources page.
+const sharedNav=document.querySelector("#nav");
+if(sharedNav && !sharedNav.querySelector('a[href="resources.html"]')){
+ const resourceLink=document.createElement("a");
+ resourceLink.href="resources.html";resourceLink.dataset.en="Resources";resourceLink.dataset.fr="Ressources";resourceLink.textContent="Resources";
+ if(document.body.dataset.page==="resources")resourceLink.setAttribute("aria-current","page");
+ const beforeLink=sharedNav.querySelector('a[href="supervision.html"]');
+ sharedNav.insertBefore(resourceLink,beforeLink);
+}
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")}));
 let savedLang="en";try{savedLang=localStorage.getItem("rahma-language")==="fr"?"fr":"en"}catch(e){}
 setLang(savedLang);
