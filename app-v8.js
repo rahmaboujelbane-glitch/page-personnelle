@@ -297,6 +297,64 @@ const pubs=[
  ]
 ];
 const dblpRecords={"0": "journals/tai/AlimiBB26", "1": "journals/lre/FsihBB25", "2": "journals/cys/KchaouBB25", "4": "journals/talip/KchaouBB23", "6": "conf/lrec/KlilaSBSB26", "7": "conf/wetice/JemniBB26", "15": "conf/lpkm/AlimiBB24", "16": "conf/wanlp/AmalBE24", "17": "conf/lpkm/KessentiniABB24", "18": "conf/lpkm/MezghaniBE24", "19": "conf/wanlp/DerouichKB23", "20": "conf/icnlsp/FsihBB22", "21": "conf/wanlp/FsihKBB22", "22": "conf/lrec/KchaouBFB22", "23": "conf/aiccsa/KchaouBB22", "24": "conf/ispr/EmnaKB22", "25": "conf/wanlp/KchaouBB20", "27": "conf/lpkm/KlilaSBSB24", "28": "journals/tal/BoujelbaneEBB14", "29": "conf/lrec/ZribiBMEBH14", "30": "conf/nldb/BoujelbaneMEB14", "31": "conf/hytra/BoujelbaneKBB13", "32": "conf/ijcnlp/BoujelbaneKB13", "33": "conf/mtsummit/HamdiBHN13", "34": "conf/taln/Boujelbane13", "35": "conf/taln/HamdiBHN13"};
+const publicationRankings={
+  "IEEE Transactions on Artificial Intelligence, 7(4), 1883–1892": [
+    "SJR",
+    "https://www.scimagojr.com/journalsearch.php?clean=0&q=21101093601&tip=sid"
+  ],
+  "LREC 2026, Palma de Mallorca": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/2092/"
+  ],
+  "IEEE WETICE 2026, Paris": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/1546/"
+  ],
+  "Language Resources and Evaluation, 59, 51–76": [
+    "SJR",
+    "https://www.scimagojr.com/journalsearch.php?q=145663&tip=sid"
+  ],
+  "Computación y Sistemas, 29(2), 675–685": [
+    "SJR",
+    "https://www.scimagojr.com/journalsearch.php?clean=0&q=21100223167&tip=sid"
+  ],
+  "Journal of Business Analytics, 8(2), 116–133": [
+    "SJR",
+    "https://www.scimagojr.com/journalsearch.php?clean=0&q=21101019334&tip=sid"
+  ],
+  "ACM Transactions on Asian and Low-Resource Language Information Processing, 22(3), Article 85": [
+    "SJR",
+    "https://www.scimagojr.com/journalsearch.php?clean=0&q=21100784666&tip=sid"
+  ],
+  "LREC 2022, Marseille": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/2092/"
+  ],
+  "IEEE AICCSA 2022, Abu Dhabi": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/86/"
+  ],
+  "Traitement Automatique des Langues, 55(2), 73–96": [
+    "SJR",
+    "https://www.scimagojr.com/journalsearch.php?clean=0&q=21100202746&tip=sid"
+  ],
+  "LREC 2014, 2355–2361": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/2092/"
+  ],
+  "NLDB 2014, 59–62": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/144/"
+  ],
+  "IJCNLP 2013, 419–428": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/1317/"
+  ],
+  "MT Summit 2013": [
+    "CORE",
+    "https://portal.core.edu.au/conf-ranks/1599/"
+  ]
+};
 const $=s=>document.querySelector(s);let lang="en",filter="all",expanded=true;
 function updatePubs(){
  if(!$("#search")||!$("#pub-list")) return;
@@ -319,6 +377,8 @@ function updatePubs(){
   dblp.textContent=record?(lang==="fr"?"Notice DBLP ↗":"DBLP record ↗"):(lang==="fr"?"Recherche DBLP ↗":"DBLP search ↗");
   const links=document.createElement("div");links.className="publication-links";links.append(dblp);
   if(p[5]){const a=document.createElement("a");a.className="pub-publisher";a.href=p[5];a.target="_blank";a.rel="noopener";a.textContent=lang==="fr"?"Article / éditeur ↗":"Article / publisher ↗";links.append(a)}
+  const ranking=publicationRankings[p[4]];
+  if(ranking){const a=document.createElement("a");a.className="pub-ranking";a.href=ranking[1];a.target="_blank";a.rel="noopener";a.textContent=ranking[0]+" ↗";a.title=ranking[0]==="SJR"?"SCImago Journal Rank":"CORE / ICORE conference ranking and history";links.append(a)}
   body.append(h,author,venue,links);item.append(body);$("#pub-list").append(item);
  });
  $("#pub-count").textContent=lang==="en"?`${matches.length} publication${matches.length===1?"":"s"}`:`${matches.length} publication${matches.length===1?"":"s"}`;
